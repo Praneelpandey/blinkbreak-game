@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BlinkBreak: the space shooter you play with your eyes</title>
+<meta name="description" content="Look up or down to steer. Blink to fire. BlinkBreak is a free iPhone arcade game controlled with your eyes, with touch controls too.">
+<meta name="theme-color" content="#05060c">
+<meta property="og:type" content="website">
+<meta property="og:title" content="BlinkBreak: play with your eyes">
+<meta property="og:description" content="Look up or down to steer. Blink to fire. A free arcade space shooter for iPhone.">
+<meta property="og:url" content="https://praneelpandey.github.io/blinkbreak-game/">
+<meta property="og:image" content="https://praneelpandey.github.io/blinkbreak-game/images/share.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="BlinkBreak running on two iPhones, with the words Play with your eyes.">
+<link rel="canonical" href="https://praneelpandey.github.io/blinkbreak-game/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="apple-touch-icon" href="images/touch-icon.png">
+<link rel="preload" href="style.css" as="style">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoGame",
+  "name": "BlinkBreak: Space Combat",
+  "description": "An arcade space shooter for iPhone that you play with your eyes. Look up or down to steer and blink to fire.",
+  "gamePlatform": "iPhone",
+  "operatingSystem": "iOS 16.0 or later",
+  "applicationCategory": "GameApplication",
+  "genre": ["Action", "Casual"],
+  "playMode": "SinglePlayer",
+  "award": "Swift Student Challenge 2026 winner",
+  "author": { "@type": "Person", "name": "Praneel Pandey" },
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" class="sprite" aria-hidden="true"><symbol id="dart" viewBox="0 0 100 100"><path d="M50 8 18 85 50 68 82 85Z"/></symbol><symbol id="vanguard" viewBox="0 0 100 100"><path d="M36 62 14 88 36 78ZM64 62 86 88 64 78Z" opacity=".8"/><path d="M50 5 36 22V61a14 14 0 0 0 28 0V22Z"/><circle cx="50" cy="32" r="6" fill="#05060c" opacity=".6"/></symbol><symbol id="raptor" viewBox="0 0 100 100"><path d="M50 6 8 72 30 65 38 82 50 72 62 82 70 65 92 72Z"/><path d="M50 18 43 38H57Z" fill="#05060c" opacity=".5"/></symbol><symbol id="phantom" viewBox="0 0 100 100"><ellipse cx="50" cy="38" rx="17" ry="13" opacity=".45"/><ellipse cx="50" cy="52" rx="44" ry="14"/><g fill="#05060c" opacity=".5"><circle cx="33" cy="58" r="3"/><circle cx="50" cy="60" r="4"/><circle cx="67" cy="58" r="3"/></g></symbol><symbol id="orbital" viewBox="0 0 100 100"><path d="M17 46.500H83V49.500H17Z" opacity=".6"/><rect x="2" y="32" width="24" height="32" rx="2" opacity=".8"/><rect x="74" y="32" width="24" height="32" rx="2" opacity=".8"/><rect x="40" y="35" width="20" height="26" rx="4"/><circle cx="50" cy="29" r="4" opacity=".6"/></symbol></svg>
+
+<header class="bar">
+  <a class="name" href="#top">BlinkBreak</a>
+  <nav aria-label="Main">
+    <a href="#controls">Controls</a>
+    <a href="#ships">Ships</a>
+    <a href="#privacy">Privacy</a>
+    <a href="#questions">Questions</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="hero-words">
+      <h1>Blink to fire.</h1>
+      <div class="hero-side">
+        <p>BlinkBreak is a free space shooter for iPhone that you steer with your eyes. Winner, Swift Student Challenge 2026.</p>
+        <span class="store" data-store>Coming soon on the App Store</span>
+      </div>
+    </div>
+    <div class="eye" id="eye" tabindex="0" role="application" aria-label="Playable demo. Up and down arrows steer, space bar blinks and fires.">
+      <canvas id="game" aria-hidden="true"></canvas>
+    </div>
+    <div class="eye-notes">
+      <p id="hint">Try it: move to steer, click to blink. The real game uses your eyes.</p>
+      <p><span id="score">0 hits</span> <button type="button" id="pause">Pause demo</button></p>
+    </div>
+  </section>
+
+  <section class="showcase" id="screens">
+    <h2>See it on iPhone.</h2>
+    <div class="lineup" tabindex="0" role="group" aria-label="App screenshots">
+      <div class="phone left"><div class="body"><div class="bezel"><img src="images/laser.jpg" width="736" height="1600" alt="A mission in progress. The ship fires a cyan laser at a red glitch."></div></div></div>
+      <div class="phone front"><div class="body"><div class="bezel"><img src="images/hangar.jpg" width="736" height="1600" alt="The hangar, showing a pilot called Nova, the current mission and the Launch Mission button."></div></div></div>
+      <div class="phone right"><div class="body"><div class="bezel"><img src="images/dossier.jpg" width="736" height="1600" alt="The Pilot Dossier, showing rank, level progress and the ships still to unlock."></div></div></div>
+    </div>
+  </section>
+
+  <section class="controls" id="controls">
+    <h2>Three moves fly the ship.</h2>
+    <svg width="0" height="0" class="sprite" aria-hidden="true"><clipPath id="lid-l"><path d="M10 60Q70 0 130 60Q70 120 10 60Z"/></clipPath><clipPath id="lid-r"><path d="M170 60Q230 0 290 60Q230 120 170 60Z"/></clipPath></svg>
+    <div class="move">
+      <h3>Look</h3>
+      <p>Look up and the ship climbs. Look down and it dives. Your thumbs can stay out of it.</p>
+      <svg class="face look" viewBox="0 0 300 120" aria-hidden="true">
+        <g><path class="white" d="M10 60Q70 0 130 60Q70 120 10 60Z"/><g clip-path="url(#lid-l)"><circle class="iris" cx="70" cy="60" r="20"/></g></g>
+        <g><path class="white" d="M170 60Q230 0 290 60Q230 120 170 60Z"/><g clip-path="url(#lid-r)"><circle class="iris" cx="230" cy="60" r="20"/></g></g>
+      </svg>
+    </div>
+    <div class="move">
+      <h3>Blink</h3>
+      <p>Each blink fires your laser. Line up a glitch, close your eyes for a moment, and it’s gone.</p>
+      <svg class="face blink" viewBox="0 0 300 120" aria-hidden="true">
+        <g><path class="white" d="M10 60Q70 0 130 60Q70 120 10 60Z"/><circle class="iris" cx="70" cy="60" r="20"/></g>
+        <g><path class="white" d="M170 60Q230 0 290 60Q230 120 170 60Z"/><circle class="iris" cx="230" cy="60" r="20"/></g>
+      </svg>
+    </div>
+    <div class="move">
+      <h3>Tilt</h3>
+      <p>Tilt your head to barrel roll into Ghost Mode and pass through danger for two seconds.</p>
+      <svg class="face tilt" viewBox="0 0 300 120" aria-hidden="true">
+        <g><path class="white" d="M10 60Q70 0 130 60Q70 120 10 60Z"/><circle class="iris" cx="70" cy="60" r="20"/></g>
+        <g><path class="white" d="M170 60Q230 0 290 60Q230 120 170 60Z"/><circle class="iris" cx="230" cy="60" r="20"/></g>
+      </svg>
+    </div>
+  </section>
+
+  <section class="watch" id="watch" hidden>
+    <h2>Watch it played by eye.</h2>
+    <video id="player-video" controls playsinline preload="metadata" aria-label="Someone playing BlinkBreak with their eyes"></video>
+  </section>
+
+  <section class="ships" id="ships">
+    <h2>Five ships, all earned by flying.</h2>
+    <ul class="fleet">
+      <li>
+        <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#dart"/></svg>
+        <h3>Dart</h3><p>Yours from the start</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#vanguard"/></svg>
+        <h3>Vanguard</h3><p>Pilot level 5</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#raptor"/></svg>
+        <h3>Raptor</h3><p>Pilot level 10</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#phantom"/></svg>
+        <h3>Phantom</h3><p>Pilot level 15</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#orbital"/></svg>
+        <h3>Orbital</h3><p>Pilot level 20</p>
+      </li>
+    </ul>
+    <div class="parts">
+      <div class="phone"><div class="body"><div class="bezel"><img src="images/shipyard.jpg" width="736" height="1600" loading="lazy" alt="The Shipyard screen, with the Dart equipped and other hulls waiting to be unlocked."></div></div></div>
+      <div>
+        <h3>Then upgrade the parts.</h3>
+        <dl>
+          <div><dt>Stardust trail</dt><dd>Reach pilot level 10</dd></div>
+          <div><dt>Plasma Drive</dt><dd>Reach pilot level 25</dd></div>
+          <div><dt>Holo Emitters</dt><dd>Fly 50 sessions. Ghost Mode lasts three seconds</dd></div>
+          <div><dt>Aegis Aura</dt><dd>Complete a Perfect Week</dd></div>
+          <div><dt>Quantum Heart</dt><dd>Fly 100 sessions</dd></div>
+        </dl>
+        <p>There is nothing to buy. Every ship and part is unlocked by playing.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="privacy" id="privacy">
+    <div>
+      <h2>Your face stays on your iPhone.</h2>
+      <p class="lead">The camera reads your blinks, where you look and how your head is tilted. The game uses that to fly the ship.</p>
+      <ul>
+        <li>Camera images are never saved.</li>
+        <li>Nothing is sent to us or to anyone else.</li>
+        <li>There are no accounts, ads or tracking.</li>
+        <li>You can erase your saved data in the game’s settings.</li>
+      </ul>
+      <p><a href="privacy.html">Read the privacy policy</a></p>
+    </div>
+    <div class="phone"><div class="body"><div class="bezel"><img src="images/calibration.jpg" width="736" height="1600" loading="lazy" alt="The calibration screen, with buttons to start the scan or play with touch."></div></div></div>
+  </section>
+
+  <section class="missions" id="missions">
+    <div class="shots">
+      <div class="phone"><div class="body"><div class="bezel"><video data-loop muted loop playsinline preload="none" width="736" height="1600" poster="images/game.jpg" src="media/gameplay.mp4" aria-label="A mission in progress. The ship fires at red glitches above a neon city."></video></div></div></div>
+      <div class="phone"><div class="body"><div class="bezel"><img src="images/medbay.jpg" width="736" height="1600" loading="lazy" alt="The Med-Bay screen, with short facts about blinking, screens and the 20-20-20 rule."></div></div></div>
+    </div>
+    <div class="missions-words">
+      <h2>Always another mission.</h2>
+      <p class="lead">Destroy glitches, dodge asteroids and collect shields. Three bounties are always waiting, with achievements and pilot levels behind them.</p>
+      <h3>A weekly Blink Score</h3>
+      <p>See how often you blinked while playing. Med-Bay adds simple tips on screens and taking breaks, with sources.</p>
+      <p>BlinkBreak is a game, not a medical device. Blink Score does not measure eye health.</p>
+    </div>
+  </section>
+
+  <section class="questions" id="questions">
+    <h2>Questions</h2>
+    <div>
+      <details open><summary>Which iPhones does it work on?</summary><p>iPhones with iOS 16 or later. Eye controls also need an iPhone that supports Apple’s face tracking. On any other, play with touch.</p></details>
+      <details><summary>Can I play without the camera?</summary><p>Yes. Choose Play with Touch on the calibration screen, then drag to steer and tap to fire.</p></details>
+      <details><summary>What does it cost?</summary><p>It’s free. There are no ads and no in-app purchases.</p></details>
+      <details><summary>It isn’t picking up my blinks. What can I do?</summary><p>Hold your iPhone at face level in good light with your whole face in view, then calibrate again. You can also change the sensitivity in settings.</p></details>
+      <details><summary>Who made it?</summary><p>Praneel Pandey. BlinkBreak was a winner of Apple’s Swift Student Challenge in 2026.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="close">
+    <p>Keep your eyes open. Mostly.</p>
+    <span class="store" data-store>Coming soon on the App Store</span>
+  </div>
+  <p class="big" aria-hidden="true">BlinkBreak</p>
+  <div class="foot">
+    <p>© 2026 Praneel Pandey</p>
+    <p><a href="support.html">Support</a> <a href="privacy.html">Privacy policy</a></p>
+    <p>Apple, iPhone and App Store are trademarks of Apple Inc.</p>
+  </div>
+</footer>
+<script src="site.js"></script>
+</body>
+</html>
